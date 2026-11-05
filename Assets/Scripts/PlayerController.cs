@@ -1,16 +1,115 @@
+using System;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    public enum MoveState { OnGround, InAir }
+    public enum FireState { Ready, OnCooldown }
+    MoveState moveState = MoveState.OnGround;
+    FireState fireState = FireState.Ready;
+
+    [Header("Components")]
+    PlayerInput playerInput;
+    Rigidbody rigidbody;
+
+    [Header("Movement Stats")]
+    [SerializeField] float moveSpeed;
+    [SerializeField] float jumpForce;
+    [SerializeField] Vector3 groundOffset = new Vector3(0, -1, 0);
+    [SerializeField] LayerMask groundMask;
+
+    [Header("Camera")]
+    [SerializeField] Transform camera;
+    [SerializeField] float lookSpeed;
+    [SerializeField] float cameraDistance = 10f;
+    [SerializeField] float maxViewAngle = 90f;
+    [SerializeField] LayerMask cameraLayerMask;
+
+    [Header("Combat")]
+    [SerializeField] GameObject normalBullet;
+    [SerializeField] Transform gun;
+    [SerializeField] Transform firePoint;
+    [SerializeField] float launchForce = 20f;
+    [SerializeField] float fireCooldown = 0.3f;
+
+    InputAction moveAction;
+    InputAction lookAction;
+    Vector2 moveDirection;
+    Vector3 currentRotation = Vector3.zero;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        rigidbody = GetComponent<Rigidbody>();
+
+        playerInput = GetComponent<PlayerInput>();
+        moveAction = playerInput.actions["move"];
+        lookAction = playerInput.actions["look"];
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        Collider[] thingsBelowMe = Physics.OverlapSphere(transform.position + groundOffset, 0.25f, groundMask);
+        //Debug.Log(thingsBelowMe.Length);
+        if (thingsBelowMe.Length != 0)
+        {
+            moveState = MoveState.OnGround;
+        }
+        else
+        {
+            moveState = MoveState.InAir;
+        }
+
+        moveDirection = moveAction.ReadValue<Vector2>();
+        Vector2 lookInput = lookAction.ReadValue<Vector2>();
+        currentRotation = new Vector3(Mathf.Clamp(currentRotation.x + lookInput.y * -lookSpeed, -maxViewAngle, maxViewAngle), currentRotation.y + lookInput.x * lookSpeed, currentRotation.z);
+
+        camera.rotation = Quaternion.Euler(currentRotation);
+        transform.rotation = Quaternion.Euler(0, currentRotation.y, 0);
+
+
+        float currentCameraDistance = cameraDistance;
+        if (Physics.Raycast(transform.position, -camera.forward, out RaycastHit hitInfo, cameraDistance, cameraLayerMask, QueryTriggerInteraction.Ignore))
+        {
+            currentCameraDistance = hitInfo.distance;
+        }
+        camera.position = transform.position - (camera.forward * currentCameraDistance) + new Vector3(0, 1, 0);
+        gun.rotation = camera.rotation;
+    }
+
+    private void FixedUpdate()
+    {
+        Vector3 movement = transform.TransformDirection(new Vector3(moveDirection.x, 0, moveDirection.y) * moveSpeed);
+        rigidbody.linearVelocity = new Vector3(movement.x, rigidbody.linearVelocity.y, movement.z);
+    }
+
+    public void Jump(InputAction.CallbackContext callbackContext)
+    {
+        if (callbackContext.phase == InputActionPhase.Performed && moveState == MoveState.OnGround)
+            rigidbody.AddForce(new Vector3(0, jumpForce, 0), ForceMode.Impulse);
+    }
+
+    public void Fire(InputAction.CallbackContext callbackContext)
+    {
+        Debug.Log("firing");
+        if (callbackContext.phase == InputActionPhase.Performed && fireState == FireState.Ready)
+        {
+            StartCoroutine(FireBullet());
+        }
+    }
+
+    IEnumerator FireBullet()
+    {
+        fireState = FireState.OnCooldown;
+        GameObject bullet = Instantiate(normalBullet, firePoint.position, camera.rotation);
+        bullet.GetComponent<Rigidbody>().AddForce(bullet.transform.forward * launchForce, ForceMode.Impulse);
+        yield return new WaitForSeconds(fireCooldown);
+        fireState = FireState.Ready;
     }
 }
