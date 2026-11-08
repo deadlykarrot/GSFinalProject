@@ -28,6 +28,7 @@ public class WeakPoint : MonoBehaviour
         {
             DamageScript dmgScript = collision.gameObject.GetComponent<DamageScript>();
             if (dmgScript){
+                dmgScript.OnHit();
                 TakeDamage(dmgScript.GetDamage());
             }
         }
@@ -41,7 +42,7 @@ public class WeakPoint : MonoBehaviour
             dmg = totalHealth;
         }
         totalHealth -= dmg;
-        
+
         if (ownerManager)
         {
             ownerManager.TakeDamage(dmg);
