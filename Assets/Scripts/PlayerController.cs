@@ -5,8 +5,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    public enum MoveState { OnGround, InAir, Dashing }
-    public enum FireState { Ready, OnCooldown, Charging }
+    private enum MoveState { OnGround, InAir, Dashing }
+    private enum FireState { Ready, OnCooldown, Charging }
     MoveState moveState = MoveState.OnGround;
     FireState fireState = FireState.Ready;
 
