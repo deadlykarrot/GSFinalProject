@@ -5,8 +5,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    public enum MoveState { OnGround, InAir }
-    public enum FireState { Ready, OnCooldown }
+    public enum MoveState { OnGround, InAir, Dashing }
+    public enum FireState { Ready, OnCooldown, Charging }
     MoveState moveState = MoveState.OnGround;
     FireState fireState = FireState.Ready;
 
@@ -32,12 +32,15 @@ public class PlayerController : MonoBehaviour
     [SerializeField] Transform gun;
     [SerializeField] Transform firePoint;
     [SerializeField] float launchForce = 20f;
-    [SerializeField] float fireCooldown = 0.3f;
-
+    [SerializeField] float fireCooldownMax = 0.3f;
+    private float fireCooldown;
+    private bool isFiring = false;
+    private bool isCharging = false;
     InputAction moveAction;
     InputAction lookAction;
     Vector2 moveDirection;
     Vector3 currentRotation = Vector3.zero;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -50,11 +53,14 @@ public class PlayerController : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        fireCooldown = fireCooldownMax;
     }
 
     // Update is called once per frame
     void Update()
     {
+        float dt = Time.deltaTime;
         Collider[] thingsBelowMe = Physics.OverlapSphere(transform.position + groundOffset, 0.25f, groundMask);
         //Debug.Log(thingsBelowMe.Length);
         if (thingsBelowMe.Length != 0)
@@ -81,6 +87,24 @@ public class PlayerController : MonoBehaviour
         }
         camera.position = transform.position - (camera.forward * currentCameraDistance) + new Vector3(0, 1, 0);
         gun.rotation = camera.rotation;
+
+        fireCooldown -= dt;
+
+        if (fireCooldown <= 0f)
+        {
+            fireCooldown = 0f;
+            if (fireState != FireState.Charging)
+            {
+                fireState = FireState.Ready;
+            }
+            
+            if (isFiring && fireState == FireState.Ready)
+            {
+                FireNormalBullet();
+                fireState = FireState.OnCooldown;
+                fireCooldown = fireCooldownMax;
+            }
+        }
     }
 
     private void FixedUpdate()
@@ -92,24 +116,53 @@ public class PlayerController : MonoBehaviour
     public void Jump(InputAction.CallbackContext callbackContext)
     {
         if (callbackContext.phase == InputActionPhase.Performed && moveState == MoveState.OnGround)
+        {
             rigidbody.AddForce(new Vector3(0, jumpForce, 0), ForceMode.Impulse);
+        }
     }
 
     public void Fire(InputAction.CallbackContext callbackContext)
     {
-        Debug.Log("firing");
-        if (callbackContext.phase == InputActionPhase.Performed && fireState == FireState.Ready)
+        //Debug.Log("firing");
+        if (callbackContext.phase == InputActionPhase.Performed)
         {
-            StartCoroutine(FireBullet());
+            isFiring = true;
+        }
+        if (callbackContext.phase == InputActionPhase.Canceled)
+        {
+            isFiring = false;
         }
     }
-
-    IEnumerator FireBullet()
+    public void Charge(InputAction.CallbackContext callbackContext)
     {
-        fireState = FireState.OnCooldown;
-        GameObject bullet = Instantiate(normalBullet, firePoint.position, camera.rotation);
-        bullet.GetComponent<Rigidbody>().AddForce(bullet.transform.forward * launchForce, ForceMode.Impulse);
-        yield return new WaitForSeconds(fireCooldown);
-        fireState = FireState.Ready;
+
+        if (callbackContext.phase == InputActionPhase.Performed)
+        {
+            isCharging = true;
+        }
+        if (callbackContext.phase == InputActionPhase.Canceled)
+        {
+            // check if full charge, for charge shot.
+
+            // stops charging.
+            isCharging = false;
+            // stop charging sound?
+        }
     }
+    public void Dash(InputAction.CallbackContext callbackContext)
+    {
+        //Debug.Log("dashing");
+        if (callbackContext.phase == InputActionPhase.Performed)
+        {
+            // dash code here. Will wait for a few frames so they can change direction, then dash.
+        }
+    }
+    private void FireNormalBullet()
+    {
+        
+        GameObject bullet = Instantiate(normalBullet, firePoint.position, camera.rotation);
+        
+    }
+
+
 }
