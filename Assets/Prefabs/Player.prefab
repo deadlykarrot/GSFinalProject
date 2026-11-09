@@ -241,7 +241,7 @@ GameObject:
   - component: {fileID: 6968623804787015666}
   m_Layer: 9
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -404,6 +404,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8d9dec76c3594047a08ba07be11f2e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  maxHealth: 10
+  totalHealth: 0
+  damageTag: EnemyAttack
   moveSpeed: 10
   jumpForce: 10
   dashForce: 50

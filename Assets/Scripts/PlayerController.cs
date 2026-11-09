@@ -14,6 +14,11 @@ public class PlayerController : MonoBehaviour
     PlayerInput playerInput;
     Rigidbody rigidbody;
 
+    [Header("Health Stats")]
+    [SerializeField] float maxHealth;
+    [SerializeField] float totalHealth;
+    [SerializeField] string damageTag;
+
     [Header("Movement Stats")]
     [SerializeField] float moveSpeed;
     [SerializeField] float jumpForce;
@@ -49,7 +54,6 @@ public class PlayerController : MonoBehaviour
     Vector2 moveDirection;
     Vector3 currentRotation = Vector3.zero;
 
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -64,6 +68,8 @@ public class PlayerController : MonoBehaviour
 
         fireCooldown = fireCooldownMax;
         dashCooldown = fireCooldownMax;
+
+        totalHealth = maxHealth;
     }
 
     // Update is called once per frame
@@ -132,6 +138,31 @@ public class PlayerController : MonoBehaviour
             Vector3 movement = transform.TransformDirection(new Vector3(moveDirection.x, 0, moveDirection.y) * moveSpeed);
             rigidbody.linearVelocity = new Vector3(movement.x, rigidbody.linearVelocity.y, movement.z);
         }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        // taking damage
+        if (collision.gameObject.CompareTag(damageTag))
+        {
+            DamageScript dmgScript = collision.gameObject.GetComponent<DamageScript>();
+            if (dmgScript)
+            {
+                dmgScript.OnHit();
+                TakeDamage(dmgScript.GetDamage());
+            }
+        }
+
+    }
+
+    private void TakeDamage(float dmg)
+    {
+        if (dmg > totalHealth) // can't deal overkill damage to one weak point.
+        {
+            dmg = totalHealth;
+        }
+        totalHealth -= dmg;
+        UIManager.instance.UpdateHealthBar(totalHealth/maxHealth);
     }
 
     public void Jump(InputAction.CallbackContext callbackContext)
