@@ -287,7 +287,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!114 &4716071539753058699
@@ -358,12 +358,12 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6968623804787015666}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: Charge
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -374,12 +374,12 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6968623804787015666}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: Dash
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -406,6 +406,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveSpeed: 10
   jumpForce: 10
+  dashForce: 50
+  dashFramesToWait: 3
+  dashDuration: 0.25
   groundOffset: {x: 0, y: -0.9, z: 0}
   groundMask:
     serializedVersion: 2
@@ -417,11 +420,14 @@ MonoBehaviour:
   cameraLayerMask:
     serializedVersion: 2
     m_Bits: 8
-  normalBullet: {fileID: 8335209317955905119, guid: ba468d0439ea6e845a3d81fab6bb04b1, type: 3}
+  miniBullet: {fileID: 8335209317955905119, guid: ba468d0439ea6e845a3d81fab6bb04b1, type: 3}
+  chargeBullet: {fileID: 6330404937210041338, guid: bb2cd6a6ceb4ac042832d79563ad0924, type: 3}
   gun: {fileID: 3462876753802993707}
   firePoint: {fileID: 7812779693655594570}
   launchForce: 50
   fireCooldownMax: 0.3
+  chargeTime: 1
+  chargeTimePassed: 0
 --- !u!1 &8071819608594966981
 GameObject:
   m_ObjectHideFlags: 0

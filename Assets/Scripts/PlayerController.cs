@@ -17,6 +17,10 @@ public class PlayerController : MonoBehaviour
     [Header("Movement Stats")]
     [SerializeField] float moveSpeed;
     [SerializeField] float jumpForce;
+    [SerializeField] float dashForce = 50f;
+    [SerializeField] int dashFramesToWait = 3;
+    [SerializeField] float dashDuration = 0.25f;
+    [SerializeField] float dashCooldownMax = 2f;
     [SerializeField] Vector3 groundOffset = new Vector3(0, -1, 0);
     [SerializeField] LayerMask groundMask;
 
@@ -28,12 +32,16 @@ public class PlayerController : MonoBehaviour
     [SerializeField] LayerMask cameraLayerMask;
 
     [Header("Combat")]
-    [SerializeField] GameObject normalBullet;
+    [SerializeField] GameObject miniBullet;
+    [SerializeField] GameObject chargeBullet;
     [SerializeField] Transform gun;
     [SerializeField] Transform firePoint;
     [SerializeField] float launchForce = 20f;
     [SerializeField] float fireCooldownMax = 0.3f;
+    [SerializeField] float chargeTime = 1f;
     private float fireCooldown;
+    float chargeTimePassed;
+    float dashCooldown;
     private bool isFiring = false;
     private bool isCharging = false;
     InputAction moveAction;
@@ -55,6 +63,7 @@ public class PlayerController : MonoBehaviour
         Cursor.visible = false;
 
         fireCooldown = fireCooldownMax;
+        dashCooldown = fireCooldownMax;
     }
 
     // Update is called once per frame
@@ -63,13 +72,17 @@ public class PlayerController : MonoBehaviour
         float dt = Time.deltaTime;
         Collider[] thingsBelowMe = Physics.OverlapSphere(transform.position + groundOffset, 0.25f, groundMask);
         //Debug.Log(thingsBelowMe.Length);
-        if (thingsBelowMe.Length != 0)
+        if (moveState != MoveState.Dashing)
         {
-            moveState = MoveState.OnGround;
-        }
-        else
-        {
-            moveState = MoveState.InAir;
+            dashCooldown -= dt;
+            if (thingsBelowMe.Length != 0)
+            {
+                moveState = MoveState.OnGround;
+            }
+            else
+            {
+                moveState = MoveState.InAir;
+            }
         }
 
         moveDirection = moveAction.ReadValue<Vector2>();
@@ -100,17 +113,25 @@ public class PlayerController : MonoBehaviour
             
             if (isFiring && fireState == FireState.Ready)
             {
-                FireNormalBullet();
+                FireMiniBullet();
                 fireState = FireState.OnCooldown;
                 fireCooldown = fireCooldownMax;
             }
+        }
+
+        if (isCharging)
+        {
+            chargeTimePassed += dt;
         }
     }
 
     private void FixedUpdate()
     {
-        Vector3 movement = transform.TransformDirection(new Vector3(moveDirection.x, 0, moveDirection.y) * moveSpeed);
-        rigidbody.linearVelocity = new Vector3(movement.x, rigidbody.linearVelocity.y, movement.z);
+        if (moveState != MoveState.Dashing)
+        { 
+            Vector3 movement = transform.TransformDirection(new Vector3(moveDirection.x, 0, moveDirection.y) * moveSpeed);
+            rigidbody.linearVelocity = new Vector3(movement.x, rigidbody.linearVelocity.y, movement.z);
+        }
     }
 
     public void Jump(InputAction.CallbackContext callbackContext)
@@ -139,30 +160,63 @@ public class PlayerController : MonoBehaviour
         if (callbackContext.phase == InputActionPhase.Performed)
         {
             isCharging = true;
+            fireState = FireState.Charging;
         }
         if (callbackContext.phase == InputActionPhase.Canceled)
         {
             // check if full charge, for charge shot.
-
+            if (chargeTimePassed >= chargeTime)
+            {
+                FireChargeBullet();
+            }
             // stops charging.
             isCharging = false;
+            fireState |= FireState.Ready;
+            chargeTimePassed = 0;
             // stop charging sound?
         }
     }
     public void Dash(InputAction.CallbackContext callbackContext)
     {
         //Debug.Log("dashing");
-        if (callbackContext.phase == InputActionPhase.Performed)
+        if (callbackContext.phase == InputActionPhase.Performed && dashCooldown <= 0)
         {
             // dash code here. Will wait for a few frames so they can change direction, then dash.
+            moveState = MoveState.Dashing;
+            StartCoroutine(Dash());
         }
     }
-    private void FireNormalBullet()
+    private void FireMiniBullet()
     {
         
-        GameObject bullet = Instantiate(normalBullet, firePoint.position, camera.rotation);
+        GameObject bullet = Instantiate(miniBullet, firePoint.position, camera.rotation);
         
     }
 
+    void FireChargeBullet()
+    {
+        GameObject bullet = Instantiate(chargeBullet, firePoint.position, camera.rotation);
+    }
 
+    IEnumerator Dash()
+    {
+        Debug.Log("Dashing?");
+        for (int i = 0; i < dashFramesToWait; i++)
+        {
+            yield return null;
+        }
+
+        Vector3 dashDirection = transform.TransformDirection(new Vector3(moveDirection.x, 0, moveDirection.y));
+        if (dashDirection == Vector3.zero)
+        {
+            dashDirection = transform.forward;
+        }
+        dashDirection *= dashForce;
+
+        rigidbody.linearVelocity = new Vector3(dashDirection.x, rigidbody.linearVelocity.y, dashDirection.z);
+
+        yield return new WaitForSeconds(dashDuration);
+        dashCooldown = dashCooldownMax;
+        moveState = MoveState.InAir;
+    }
 }

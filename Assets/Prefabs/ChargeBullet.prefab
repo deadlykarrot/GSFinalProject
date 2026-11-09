@@ -13,10 +13,11 @@ GameObject:
   - component: {fileID: 8616923311940108980}
   - component: {fileID: 7601940975009504597}
   - component: {fileID: 7391534742349824875}
-  - component: {fileID: 2867164346688600311}
+  - component: {fileID: 6988357450478947319}
+  - component: {fileID: 3837803413769052062}
   m_Layer: 0
-  m_Name: NormalBullet
-  m_TagString: Untagged
+  m_Name: ChargeBullet
+  m_TagString: PlayerAttack
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -141,7 +142,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
---- !u!114 &2867164346688600311
+--- !u!114 &6988357450478947319
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -150,6 +151,32 @@ MonoBehaviour:
   m_GameObject: {fileID: 6330404937210041338}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5d591a584fe39f4597d5af4e2380676, type: 3}
+  m_Script: {fileID: 11500000, guid: c577f13b916f9d646ac5e4b2c48cd91c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileMovement
+  rb: {fileID: 7391534742349824875}
+  initForce: {x: 0, y: 0, z: 10}
+  constForce: {x: 0, y: 0, z: 0}
+  initAngularVel: {x: 0, y: 0, z: 0}
+  damage: 2
+  destroyTimer: 3
+  destroyObject: {fileID: 0}
+  destroyObjectAngleOffset: {x: 0, y: 0, z: 0}
+  destroyObjectPositionOffset: {x: 0, y: 0, z: 0}
+  maxGeneration: -1
+  travelParticles: []
+  destroysOnTimer: 1
+--- !u!114 &3837803413769052062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6330404937210041338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0f0772be2d4a214d849528f3917d1bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageScript
+  dmg: 2
+  destroyOnHit: 1
