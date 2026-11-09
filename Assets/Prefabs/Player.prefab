@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6422524927997561863}
   - component: {fileID: 5105977060491908718}
   - component: {fileID: 3150724734408420599}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -126,7 +126,7 @@ GameObject:
   - component: {fileID: 206136944866273818}
   - component: {fileID: 5331330995250602919}
   - component: {fileID: 5120250677874928733}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Gun?
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -239,7 +239,7 @@ GameObject:
   - component: {fileID: 6180478207287216137}
   - component: {fileID: 4716071539753058699}
   - component: {fileID: 6968623804787015666}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -409,6 +409,7 @@ MonoBehaviour:
   dashForce: 50
   dashFramesToWait: 3
   dashDuration: 0.25
+  dashCooldownMax: 2
   groundOffset: {x: 0, y: -0.9, z: 0}
   groundMask:
     serializedVersion: 2
@@ -427,7 +428,6 @@ MonoBehaviour:
   launchForce: 50
   fireCooldownMax: 0.3
   chargeTime: 1
-  chargeTimePassed: 0
 --- !u!1 &8071819608594966981
 GameObject:
   m_ObjectHideFlags: 0
@@ -437,7 +437,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7812779693655594570}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

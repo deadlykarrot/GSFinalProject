@@ -171,7 +171,7 @@ public class PlayerController : MonoBehaviour
             }
             // stops charging.
             isCharging = false;
-            fireState |= FireState.Ready;
+            fireState = FireState.Ready;
             chargeTimePassed = 0;
             // stop charging sound?
         }
