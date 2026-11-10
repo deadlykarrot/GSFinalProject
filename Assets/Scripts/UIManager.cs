@@ -6,8 +6,10 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField] Image greenHealthBar;
     [SerializeField] float healthLerpMax = .25f;
+    [SerializeField] GameObject pauseMenu;
 
     float healthLerpTime = 0;
+    bool paused = false;
 
     public static UIManager instance { get; private set; }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -17,12 +19,22 @@ public class UIManager : MonoBehaviour
             instance = this;
         else
             Destroy(gameObject);
+        pauseMenu.SetActive(paused);
     }
 
     // Update is called once per frame
     void Update()
     {
         
+    }
+
+    public void PauseGame()
+    {
+        paused = !paused;
+        if (paused)
+            Time.timeScale = 0;
+        else
+            Time.timeScale = 1;
     }
 
     public void UpdateHealthBar(float health)
