@@ -3284,7 +3284,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   greenHealthBar: {fileID: 1880037430}
   healthLerpMax: 0.25
-  pauseMenu: {fileID: 0}
+  pauseMenu: {fileID: 1082887660}
+  paused: 0
 --- !u!114 &1739210082
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3334,6 +3335,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 98552c72-29e3-4e4c-8037-cd84d64eb885
     m_ActionName: 'Movement/Dash[/Keyboard/shift]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1739210081}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: PauseGame
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 48852066-d565-4690-9b91-935664076f7b
+    m_ActionName: 'Movement/Pause[/Keyboard/escape]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Movement

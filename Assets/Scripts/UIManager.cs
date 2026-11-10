@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
@@ -9,7 +10,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] GameObject pauseMenu;
 
     float healthLerpTime = 0;
-    bool paused = false;
+    public bool paused = false;
 
     public static UIManager instance { get; private set; }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -23,18 +24,30 @@ public class UIManager : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
-    {
+    //void Update()
+    //{
         
-    }
+    //}
 
-    public void PauseGame()
+    public void PauseGame(InputAction.CallbackContext context)
     {
-        paused = !paused;
-        if (paused)
-            Time.timeScale = 0;
-        else
-            Time.timeScale = 1;
+        if (context.phase == InputActionPhase.Performed)
+        {
+            paused = !paused;
+            pauseMenu.SetActive(paused);
+            if (paused)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+                Time.timeScale = 0;
+            }
+            else
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+                Time.timeScale = 1;
+            }
+        }
     }
 
     public void UpdateHealthBar(float health)

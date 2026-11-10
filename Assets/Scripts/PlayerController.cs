@@ -75,65 +75,68 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float dt = Time.deltaTime;
-        Collider[] thingsBelowMe = Physics.OverlapSphere(transform.position + groundOffset, 0.25f, groundMask);
-        //Debug.Log(thingsBelowMe.Length);
-        if (moveState != MoveState.Dashing)
+        if (!UIManager.instance.paused)
         {
-            dashCooldown -= dt;
-            if (thingsBelowMe.Length != 0)
+            float dt = Time.deltaTime;
+            Collider[] thingsBelowMe = Physics.OverlapSphere(transform.position + groundOffset, 0.25f, groundMask);
+            //Debug.Log(thingsBelowMe.Length);
+            if (moveState != MoveState.Dashing)
             {
-                moveState = MoveState.OnGround;
+                dashCooldown -= dt;
+                if (thingsBelowMe.Length != 0)
+                {
+                    moveState = MoveState.OnGround;
+                }
+                else
+                {
+                    moveState = MoveState.InAir;
+                }
             }
-            else
+
+            moveDirection = moveAction.ReadValue<Vector2>();
+            Vector2 lookInput = lookAction.ReadValue<Vector2>();
+            currentRotation = new Vector3(Mathf.Clamp(currentRotation.x + lookInput.y * -lookSpeed, -maxViewAngle, maxViewAngle), currentRotation.y + lookInput.x * lookSpeed, currentRotation.z);
+
+            camera.rotation = Quaternion.Euler(currentRotation);
+            transform.rotation = Quaternion.Euler(0, currentRotation.y, 0);
+
+
+            float currentCameraDistance = cameraDistance;
+            if (Physics.Raycast(transform.position, -camera.forward, out RaycastHit hitInfo, cameraDistance, cameraLayerMask, QueryTriggerInteraction.Ignore))
             {
-                moveState = MoveState.InAir;
+                currentCameraDistance = hitInfo.distance;
             }
-        }
+            camera.position = transform.position - (camera.forward * currentCameraDistance) + new Vector3(0, 1, 0);
+            gun.rotation = camera.rotation;
 
-        moveDirection = moveAction.ReadValue<Vector2>();
-        Vector2 lookInput = lookAction.ReadValue<Vector2>();
-        currentRotation = new Vector3(Mathf.Clamp(currentRotation.x + lookInput.y * -lookSpeed, -maxViewAngle, maxViewAngle), currentRotation.y + lookInput.x * lookSpeed, currentRotation.z);
+            fireCooldown -= dt;
 
-        camera.rotation = Quaternion.Euler(currentRotation);
-        transform.rotation = Quaternion.Euler(0, currentRotation.y, 0);
-
-
-        float currentCameraDistance = cameraDistance;
-        if (Physics.Raycast(transform.position, -camera.forward, out RaycastHit hitInfo, cameraDistance, cameraLayerMask, QueryTriggerInteraction.Ignore))
-        {
-            currentCameraDistance = hitInfo.distance;
-        }
-        camera.position = transform.position - (camera.forward * currentCameraDistance) + new Vector3(0, 1, 0);
-        gun.rotation = camera.rotation;
-
-        fireCooldown -= dt;
-
-        if (fireCooldown <= 0f)
-        {
-            fireCooldown = 0f;
-            if (fireState != FireState.Charging)
+            if (fireCooldown <= 0f)
             {
-                fireState = FireState.Ready;
-            }
-            
-            if (isFiring && fireState == FireState.Ready)
-            {
-                FireMiniBullet();
-                fireState = FireState.OnCooldown;
-                fireCooldown = fireCooldownMax;
-            }
-        }
+                fireCooldown = 0f;
+                if (fireState != FireState.Charging)
+                {
+                    fireState = FireState.Ready;
+                }
 
-        if (isCharging)
-        {
-            chargeTimePassed += dt;
+                if (isFiring && fireState == FireState.Ready)
+                {
+                    FireMiniBullet();
+                    fireState = FireState.OnCooldown;
+                    fireCooldown = fireCooldownMax;
+                }
+            }
+
+            if (isCharging)
+            {
+                chargeTimePassed += dt;
+            }
         }
     }
 
     private void FixedUpdate()
     {
-        if (moveState != MoveState.Dashing)
+        if (moveState != MoveState.Dashing && !UIManager.instance.paused)
         { 
             Vector3 movement = transform.TransformDirection(new Vector3(moveDirection.x, 0, moveDirection.y) * moveSpeed);
             rigidbody.linearVelocity = new Vector3(movement.x, rigidbody.linearVelocity.y, movement.z);
@@ -167,54 +170,65 @@ public class PlayerController : MonoBehaviour
 
     public void Jump(InputAction.CallbackContext callbackContext)
     {
-        if (callbackContext.phase == InputActionPhase.Performed && moveState == MoveState.OnGround)
+        if (!UIManager.instance.paused)
         {
-            rigidbody.AddForce(new Vector3(0, jumpForce, 0), ForceMode.Impulse);
+            if (callbackContext.phase == InputActionPhase.Performed && moveState == MoveState.OnGround)
+            {
+                rigidbody.AddForce(new Vector3(0, jumpForce, 0), ForceMode.Impulse);
+            }
         }
     }
 
     public void Fire(InputAction.CallbackContext callbackContext)
     {
-        //Debug.Log("firing");
-        if (callbackContext.phase == InputActionPhase.Performed)
+        if (!UIManager.instance.paused)
         {
-            isFiring = true;
-        }
-        if (callbackContext.phase == InputActionPhase.Canceled)
-        {
-            isFiring = false;
+            //Debug.Log("firing");
+            if (callbackContext.phase == InputActionPhase.Performed)
+            {
+                isFiring = true;
+            }
+            if (callbackContext.phase == InputActionPhase.Canceled)
+            {
+                isFiring = false;
+            }
         }
     }
     public void Charge(InputAction.CallbackContext callbackContext)
     {
-
-        if (callbackContext.phase == InputActionPhase.Performed)
+        if (!UIManager.instance.paused)
         {
-            isCharging = true;
-            fireState = FireState.Charging;
-        }
-        if (callbackContext.phase == InputActionPhase.Canceled)
-        {
-            // check if full charge, for charge shot.
-            if (chargeTimePassed >= chargeTime)
+            if (callbackContext.phase == InputActionPhase.Performed)
             {
-                FireChargeBullet();
+                isCharging = true;
+                fireState = FireState.Charging;
             }
-            // stops charging.
-            isCharging = false;
-            fireState = FireState.Ready;
-            chargeTimePassed = 0;
-            // stop charging sound?
+            if (callbackContext.phase == InputActionPhase.Canceled)
+            {
+                // check if full charge, for charge shot.
+                if (chargeTimePassed >= chargeTime)
+                {
+                    FireChargeBullet();
+                }
+                // stops charging.
+                isCharging = false;
+                fireState = FireState.Ready;
+                chargeTimePassed = 0;
+                // stop charging sound?
+            }
         }
     }
     public void Dash(InputAction.CallbackContext callbackContext)
     {
-        //Debug.Log("dashing");
-        if (callbackContext.phase == InputActionPhase.Performed && dashCooldown <= 0)
+        if (!UIManager.instance.paused)
         {
-            // dash code here. Will wait for a few frames so they can change direction, then dash.
-            moveState = MoveState.Dashing;
-            StartCoroutine(Dash());
+            //Debug.Log("dashing");
+            if (callbackContext.phase == InputActionPhase.Performed && dashCooldown <= 0)
+            {
+                // dash code here. Will wait for a few frames so they can change direction, then dash.
+                moveState = MoveState.Dashing;
+                StartCoroutine(Dash());
+            }
         }
     }
     private void FireMiniBullet()
