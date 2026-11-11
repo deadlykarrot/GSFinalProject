@@ -14,6 +14,9 @@ public class PlayerController : MonoBehaviour
     PlayerInput playerInput;
     Rigidbody rigidbody;
 
+    [Header("Spawnpoint")]
+    [SerializeField] Transform spawnPoint;
+
     [Header("Health Stats")]
     [SerializeField] float maxHealth;
     [SerializeField] float totalHealth;
@@ -263,5 +266,10 @@ public class PlayerController : MonoBehaviour
         yield return new WaitForSeconds(dashDuration);
         dashCooldown = dashCooldownMax;
         moveState = MoveState.InAir;
+    }
+
+    public void Respawn()
+    {
+        transform.position = spawnPoint.position;
     }
 }
