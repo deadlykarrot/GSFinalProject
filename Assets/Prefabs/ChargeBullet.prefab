@@ -157,7 +157,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileMovement
   rb: {fileID: 7391534742349824875}
-  initForce: {x: 0, y: 0, z: 10}
+  initForce: {x: 0, y: 0, z: 25}
   constForce: {x: 0, y: 0, z: 0}
   initAngularVel: {x: 0, y: 0, z: 0}
   damage: 2

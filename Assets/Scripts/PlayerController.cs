@@ -168,7 +168,14 @@ public class PlayerController : MonoBehaviour
             dmg = totalHealth;
         }
         totalHealth -= dmg;
-        UIManager.instance.UpdateHealthBar(totalHealth/maxHealth);
+
+        if (totalHealth <= 0)
+        {
+            Respawn();
+            totalHealth = maxHealth;
+        }
+
+        UIManager.instance.UpdateHealthBar(totalHealth / maxHealth);
     }
 
     public void Jump(InputAction.CallbackContext callbackContext)
@@ -287,5 +294,10 @@ public class PlayerController : MonoBehaviour
     public void Respawn()
     {
         transform.position = spawnPoint.position;
+    }
+
+    public void ChangeSpawnPoint(Transform point)
+    {
+        spawnPoint = point;
     }
 }

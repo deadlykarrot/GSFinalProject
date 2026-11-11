@@ -4044,6 +4044,10 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 48852066-d565-4690-9b91-935664076f7b
     m_ActionName: 'Movement/Pause[/Keyboard/escape]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 9222bcb9-9fee-4982-9610-1fc973cd9a7e
+    m_ActionName: 'Movement/Interact[/Keyboard/e]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Movement

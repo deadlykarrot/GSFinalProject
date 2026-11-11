@@ -243,7 +243,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   rb: {fileID: 6407582799647523600}
-  initForce: {x: 0, y: 0, z: 15}
+  initForce: {x: 0, y: 0, z: 30}
   constForce: {x: 0, y: 0, z: 0}
   initAngularVel: {x: 0, y: 0, z: 0}
   damage: 0.5
