@@ -234,6 +234,22 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
+
+    public void Interact(InputAction.CallbackContext callbackContext)
+    {
+        if (callbackContext.phase == InputActionPhase.Performed)
+        {
+            foreach (Collider each in Physics.OverlapSphere(transform.position, 5f))
+            {
+                Debug.Log("Interacting with " + each.gameObject.name);
+                Interactive eachInteractive = each.GetComponentInParent<Interactive>();
+                if (eachInteractive != null)
+                {
+                    eachInteractive.OnInteract();
+                }
+            }
+        }
+    }
     private void FireMiniBullet()
     {
         
