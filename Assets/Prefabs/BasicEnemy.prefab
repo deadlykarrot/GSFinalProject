@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 1682617198628929003}
   - component: {fileID: 1506545389270234245}
   - component: {fileID: 6602168056958153498}
+  - component: {fileID: 7025618794180226377}
+  - component: {fileID: 3319788821451342367}
   m_Layer: 0
   m_Name: BasicEnemy
   m_TagString: Untagged
@@ -87,7 +89,7 @@ MonoBehaviour:
   attackName: BasicShotBurst
   ownerSequence: {fileID: 143952711205600387}
   initCooldown: 1
-  attackCooldown: 0.5
+  attackCooldown: 0.3
   reloadCooldown: 1
   clipSize: 3
   totalNumClips: 1
@@ -138,6 +140,48 @@ MonoBehaviour:
   rotationOffsetMax: {x: 0, y: 0, z: 0}
   positionOffsetMin: {x: 0, y: 0, z: 0}
   positionOffsetMax: {x: 0, y: 0, z: 0}
+--- !u!114 &7025618794180226377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3423061579656518144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96da3a6bc4913d247a9eaa8d27ad1f3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  movementBehavior: {fileID: 11400000, guid: 033852d3711bd054aa487604c3b67862, type: 2}
+  movementTarget: {fileID: 0}
+  rb: {fileID: 3319788821451342367}
+--- !u!54 &3319788821451342367
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3423061579656518144}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &6315937145447032987
 GameObject:
   m_ObjectHideFlags: 0
@@ -294,6 +338,8 @@ GameObject:
   - component: {fileID: 8830596209011990965}
   - component: {fileID: 4125432652474603039}
   - component: {fileID: 5601016914957910206}
+  - component: {fileID: 2396159787704215056}
+  - component: {fileID: 8273806946989387141}
   m_Layer: 0
   m_Name: Body
   m_TagString: Untagged
@@ -394,3 +440,46 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2396159787704215056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8259950751941038076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3ae5faaa86a76548bf577a2cc22cf1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  ownerManager: {fileID: 490250356961019833}
+  totalHealth: 2
+  damageTag: PlayerAttack
+  needsChargeShot: 0
+--- !u!54 &8273806946989387141
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8259950751941038076}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0

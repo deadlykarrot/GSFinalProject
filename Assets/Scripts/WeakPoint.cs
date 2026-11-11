@@ -6,8 +6,8 @@ public class WeakPoint : MonoBehaviour
 
     [Header("Health and Damage")]
     [SerializeField] float totalHealth; // health of just this weak point, so it destroys after taking that much damage.
-
     [SerializeField] string damageTag;
+    [SerializeField] bool needsChargeShot;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,9 +23,11 @@ public class WeakPoint : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        
         // taking damage
         if (collision.gameObject.CompareTag(damageTag))
         {
+            
             DamageScript dmgScript = collision.gameObject.GetComponent<DamageScript>();
             if (dmgScript){
                 dmgScript.OnHit();
@@ -43,9 +45,15 @@ public class WeakPoint : MonoBehaviour
         }
         totalHealth -= dmg;
 
+        
         if (ownerManager)
         {
             ownerManager.TakeDamage(dmg);
+        }
+
+        if (totalHealth <= 0f)
+        {
+            Destroy(gameObject);
         }
     }
 
