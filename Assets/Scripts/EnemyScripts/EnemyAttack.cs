@@ -23,6 +23,9 @@ public class EnemyAttack : MonoBehaviour
     [SerializeField] Vector3 positionOffsetMin;
     [SerializeField] Vector3 positionOffsetMax;
     
+    [Header("Movement")]
+    [SerializeField] MovementBehaviorSO movementBehavior;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -81,6 +84,15 @@ public class EnemyAttack : MonoBehaviour
         clipLeft = clipSize;
         cooldown = initCooldown;
         isActive = true;
+
+        // movement
+        if (ownerSequence)
+        {
+            if (movementBehavior)
+            {
+                ownerSequence.StartMovementBehavior(movementBehavior);
+            }
+        }
     }
 
     public void EndAttack()

@@ -35,4 +35,9 @@ public class EnemyMovementManager : MonoBehaviour
             }
         }
     }
+
+    public void SetMovementBehavior(MovementBehaviorSO mB)
+    {
+        movementBehavior = mB;
+    }
 }

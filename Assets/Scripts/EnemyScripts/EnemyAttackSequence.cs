@@ -55,4 +55,12 @@ public class EnemyAttackSequence : MonoBehaviour
             ownerManager.OnAttackSequenceEnded();
         }
     }
+
+    public void StartMovementBehavior(MovementBehaviorSO movementBehavior)
+    {
+        if (ownerManager)
+        {
+            ownerManager.StartMovementBehavior(movementBehavior);
+        }
+    }
 }

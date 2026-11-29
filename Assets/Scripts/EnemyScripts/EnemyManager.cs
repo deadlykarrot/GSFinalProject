@@ -7,6 +7,8 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] float hpMax;
     private float hp;
     [Header("Movement")]
+    [SerializeField] EnemyMovementManager movementManager;
+
 
     [Header("Attacks")]
     [SerializeField] EnemyAttackSequence[] allAttackSequences;
@@ -82,5 +84,13 @@ public class EnemyManager : MonoBehaviour
     public void Die()
     {
         Destroy(gameObject);
+    }
+
+    public void StartMovementBehavior(MovementBehaviorSO movementBehavior)
+    {
+        if (movementManager)
+        {
+            movementManager.SetMovementBehavior(movementBehavior);
+        }
     }
 }

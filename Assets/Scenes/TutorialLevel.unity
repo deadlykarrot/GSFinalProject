@@ -1472,6 +1472,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   hpMax: 20
+  movementManager: {fileID: 0}
   allAttackSequences:
   - {fileID: 556613907}
 --- !u!54 &556613909
@@ -5283,7 +5284,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: ec0fb17ef1e5eb845b65bb0706ccac2d, type: 3}
+  m_Resource: {fileID: 8300000, guid: 9be1e62e478a49b49a11299883d9b393, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
