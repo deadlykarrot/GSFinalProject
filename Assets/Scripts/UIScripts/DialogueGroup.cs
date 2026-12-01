@@ -4,21 +4,11 @@ using UnityEngine;
 
 public class DialogueGroup : MonoBehaviour
 {
+    //This is a list of all your dialogue
     [SerializeField] List<DialogueLine> lines = new List<DialogueLine>();
-
     int lineIndex = 0;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    //void Start()
-    //{
-        
-    //}
 
-    // Update is called once per frame
-    //void Update()
-    //{
-        
-    //}
-
+    //runs through each dialogue in list until there's none
     public void NextDialogue()
     {
         if (lineIndex < lines.Count)
