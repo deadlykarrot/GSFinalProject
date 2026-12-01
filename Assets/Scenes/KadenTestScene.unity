@@ -4216,22 +4216,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5639347534999707193, guid: b3b062fdef6c77242aea224310ceacbd, type: 3}
-      propertyPath: movementBehavior
-      value: 
-      objectReference: {fileID: 11400000, guid: 4fb51aab868af264b858c6edac73553b, type: 2}
-    - target: {fileID: 5802511041848184561, guid: b3b062fdef6c77242aea224310ceacbd, type: 3}
-      propertyPath: movementBehavior
-      value: 
-      objectReference: {fileID: 11400000, guid: afd9efdb9c579a5419cd76a209e32af7, type: 2}
     - target: {fileID: 7007346865573612388, guid: b3b062fdef6c77242aea224310ceacbd, type: 3}
       propertyPath: movementTarget
       value: 
       objectReference: {fileID: 2013924535}
-    - target: {fileID: 7007346865573612388, guid: b3b062fdef6c77242aea224310ceacbd, type: 3}
-      propertyPath: movementBehavior
-      value: 
-      objectReference: {fileID: 11400000, guid: 556a2feb9d794ea4aa1616c4ec5db5ff, type: 2}
     - target: {fileID: 7563201224473019357, guid: b3b062fdef6c77242aea224310ceacbd, type: 3}
       propertyPath: m_Name
       value: PillarBoss
@@ -4240,10 +4228,6 @@ PrefabInstance:
       propertyPath: movementTarget
       value: 
       objectReference: {fileID: 2013924535}
-    - target: {fileID: 9222049745113127852, guid: b3b062fdef6c77242aea224310ceacbd, type: 3}
-      propertyPath: movementBehavior
-      value: 
-      objectReference: {fileID: 11400000, guid: 556a2feb9d794ea4aa1616c4ec5db5ff, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -8,6 +8,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] Image greenHealthBar;
     [SerializeField] float healthLerpMax = .25f;
     [SerializeField] GameObject pauseMenu;
+    [SerializeField] ChargeMeter chargeMeterScript;
 
     float healthLerpTime = 0;
     public bool paused = false;
@@ -69,5 +70,10 @@ public class UIManager : MonoBehaviour
 
         healthLerpTime = 0;
         greenHealthBar.fillAmount = health;
+    }
+
+    public void SetChargePercent(float c)
+    {
+        chargeMeterScript.SetChargePercent(c);
     }
 }

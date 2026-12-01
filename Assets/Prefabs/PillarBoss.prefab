@@ -722,7 +722,7 @@ PrefabInstance:
     - target: {fileID: 6327752245995333390, guid: 4e48b50104fc7c345b432907133520e4, type: 3}
       propertyPath: movementBehavior
       value: 
-      objectReference: {fileID: 11400000, guid: afd9efdb9c579a5419cd76a209e32af7, type: 2}
+      objectReference: {fileID: 11400000, guid: 556a2feb9d794ea4aa1616c4ec5db5ff, type: 2}
     - target: {fileID: 7356599306684274567, guid: 4e48b50104fc7c345b432907133520e4, type: 3}
       propertyPath: m_Name
       value: Turret2
@@ -731,6 +731,10 @@ PrefabInstance:
       propertyPath: ownerSequence
       value: 
       objectReference: {fileID: 1103545797975749381}
+    - target: {fileID: 8695700227709792851, guid: 4e48b50104fc7c345b432907133520e4, type: 3}
+      propertyPath: movementBehavior
+      value: 
+      objectReference: {fileID: 11400000, guid: afd9efdb9c579a5419cd76a209e32af7, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -803,7 +807,7 @@ PrefabInstance:
     - target: {fileID: 6327752245995333390, guid: 4e48b50104fc7c345b432907133520e4, type: 3}
       propertyPath: movementBehavior
       value: 
-      objectReference: {fileID: 11400000, guid: 4fb51aab868af264b858c6edac73553b, type: 2}
+      objectReference: {fileID: 11400000, guid: 556a2feb9d794ea4aa1616c4ec5db5ff, type: 2}
     - target: {fileID: 7356599306684274567, guid: 4e48b50104fc7c345b432907133520e4, type: 3}
       propertyPath: m_Name
       value: Turret1
@@ -812,6 +816,10 @@ PrefabInstance:
       propertyPath: ownerSequence
       value: 
       objectReference: {fileID: 1103545797975749381}
+    - target: {fileID: 8695700227709792851, guid: 4e48b50104fc7c345b432907133520e4, type: 3}
+      propertyPath: movementBehavior
+      value: 
+      objectReference: {fileID: 11400000, guid: 4fb51aab868af264b858c6edac73553b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

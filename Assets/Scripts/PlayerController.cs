@@ -22,6 +22,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float totalHealth;
     [SerializeField] string damageTag;
 
+    [Header("UI")]
+    [SerializeField] RectTransform chargeMeterTransform;
+    
+
     [Header("Movement Stats")]
     [SerializeField] float moveSpeed;
     [SerializeField] float jumpForce;
@@ -129,11 +133,19 @@ public class PlayerController : MonoBehaviour
                     fireCooldown = fireCooldownMax;
                 }
             }
-
+            
             if (isCharging)
             {
                 chargeTimePassed += dt;
+            } else
+            {
+                chargeTimePassed -= dt;
             }
+
+            chargeTimePassed = Mathf.Clamp(chargeTimePassed,0,chargeTime);
+
+            var chargePercent = chargeTimePassed/chargeTime;
+            UIManager.instance.SetChargePercent(chargePercent);
         }
     }
 
