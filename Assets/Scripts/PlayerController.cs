@@ -252,6 +252,7 @@ public class PlayerController : MonoBehaviour
                 Interactive eachInteractive = each.GetComponentInParent<Interactive>();
                 if (eachInteractive != null)
                 {
+                    Debug.Log("Running code for " + each.gameObject.name);
                     eachInteractive.OnInteract();
                 }
             }
