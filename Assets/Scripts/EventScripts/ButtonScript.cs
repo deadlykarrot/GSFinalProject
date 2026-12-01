@@ -6,18 +6,8 @@ using UnityEngine.Events;
 
 public class ButtonScript : MonoBehaviour, Interactive
 {
+    //List of events you want the button to run in sequence
     [SerializeField] UnityEvent buttonInteracts;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    //void Start()
-    //{
-        
-    //}
-
-    //// Update is called once per frame
-    //void Update()
-    //{
-        
-    //}
 
     public void OnInteract()
     {

@@ -9,6 +9,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] float healthLerpMax = .25f;
     [SerializeField] GameObject pauseMenu;
     [SerializeField] ChargeMeter chargeMeterScript;
+    [SerializeField] GameObject dialogueArea;
+    [SerializeField] TypewriterScript textBox;
 
     float healthLerpTime = 0;
     public bool paused = false;
@@ -75,5 +77,15 @@ public class UIManager : MonoBehaviour
     public void SetChargePercent(float c)
     {
         chargeMeterScript.SetChargePercent(c);
+    }
+    public void OpenDialogue(string dialogue)
+    {
+        dialogueArea.SetActive(true);
+        textBox.StartTypingTemporary(dialogue);
+    }
+
+    public void CloseDialogue()
+    {
+        dialogueArea?.SetActive(false);
     }
 }
