@@ -22,8 +22,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float totalHealth;
     [SerializeField] string damageTag;
 
-    [Header("UI")]
-    [SerializeField] RectTransform chargeMeterTransform;
     
 
     [Header("Movement Stats")]
@@ -51,6 +49,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float launchForce = 20f;
     [SerializeField] float fireCooldownMax = 0.3f;
     [SerializeField] float chargeTime = 1f;
+    [SerializeField] float chargeFloatForce = 5f;
     private float fireCooldown;
     float chargeTimePassed;
     float dashCooldown;
@@ -93,6 +92,8 @@ public class PlayerController : MonoBehaviour
                 if (thingsBelowMe.Length != 0)
                 {
                     moveState = MoveState.OnGround;
+                    isCharging = false;
+                    chargeTimePassed = 0f;
                 }
                 else
                 {
@@ -139,22 +140,29 @@ public class PlayerController : MonoBehaviour
                 chargeTimePassed += dt;
             } else
             {
+                isCharging = false;
                 chargeTimePassed -= dt;
             }
 
             chargeTimePassed = Mathf.Clamp(chargeTimePassed,0,chargeTime);
 
-            var chargePercent = chargeTimePassed/chargeTime;
+            float chargePercent = chargeTimePassed/chargeTime;
             UIManager.instance.SetChargePercent(chargePercent);
         }
     }
 
     private void FixedUpdate()
     {
-        if (moveState != MoveState.Dashing && !UIManager.instance.paused)
+        if (UIManager.instance.paused) {return;}
+        if (moveState != MoveState.Dashing)
         { 
             Vector3 movement = transform.TransformDirection(new Vector3(moveDirection.x, 0, moveDirection.y) * moveSpeed);
             rigidbody.linearVelocity = new Vector3(movement.x, rigidbody.linearVelocity.y, movement.z);
+        }
+
+        if (isCharging)
+        {
+            rigidbody.AddForce(new Vector3(0f,chargeFloatForce,0f),ForceMode.Force);
         }
     }
 
@@ -222,6 +230,8 @@ public class PlayerController : MonoBehaviour
         {
             if (callbackContext.phase == InputActionPhase.Performed)
             {
+                // check if grounded.
+                
                 isCharging = true;
                 fireState = FireState.Charging;
             }

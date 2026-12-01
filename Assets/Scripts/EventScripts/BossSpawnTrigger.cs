@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class BossSpawnTrigger : MonoBehaviour
 {
-    [SerializeField] string enterObjectTag;
+    [SerializeField] LayerMask enterObjectLayers;
     [SerializeField] AudioSource startSong;
     [SerializeField] AudioSource stopSong;
     [SerializeField] List<GameObject> activateObjects;
@@ -25,9 +25,9 @@ public class BossSpawnTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag(enterObjectTag))
+        if (((1 << other.gameObject.layer) & enterObjectLayers.value) != 0)
         {
-            
+            Debug.Log("hit collider");
             if (stopSong)
             {
                 stopSong.Stop();
@@ -48,7 +48,10 @@ public class BossSpawnTrigger : MonoBehaviour
             {
                 Destroy(gameObject);
             }
-        }        
+        } else
+        {
+            Debug.Log("no hit");
+        }      
     }
     
 }
