@@ -11,6 +11,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] ChargeMeter chargeMeterScript;
     [SerializeField] GameObject dialogueArea;
     [SerializeField] TypewriterScript textBox;
+    [SerializeField] Animator gunAnimator;
 
     float healthLerpTime = 0;
     public bool paused = false;
@@ -77,6 +78,7 @@ public class UIManager : MonoBehaviour
     public void SetChargePercent(float c)
     {
         chargeMeterScript.SetChargePercent(c);
+        Camera.main.fieldOfView = 60 - (c * 20);
     }
     public void OpenDialogue(string dialogue)
     {
@@ -87,5 +89,15 @@ public class UIManager : MonoBehaviour
     public void CloseDialogue()
     {
         dialogueArea?.SetActive(false);
+    }
+
+    public void FireGun(bool isFiring)
+    {
+        gunAnimator.SetBool("Fire", isFiring); 
+    }
+
+    public void SetGunMovement(bool moving)
+    {
+        gunAnimator.SetBool("Moving", moving);
     }
 }

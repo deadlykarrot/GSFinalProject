@@ -158,6 +158,7 @@ public class PlayerController : MonoBehaviour
         { 
             Vector3 movement = transform.TransformDirection(new Vector3(moveDirection.x, 0, moveDirection.y) * moveSpeed);
             rigidbody.linearVelocity = new Vector3(movement.x, rigidbody.linearVelocity.y, movement.z);
+            UIManager.instance.SetGunMovement(movement != Vector3.zero);
         }
 
         if (isCharging)
@@ -222,6 +223,7 @@ public class PlayerController : MonoBehaviour
             {
                 isFiring = false;
             }
+            UIManager.instance.FireGun(isFiring);
         }
     }
     public void Charge(InputAction.CallbackContext callbackContext)
