@@ -288,6 +288,7 @@ public class PlayerController : MonoBehaviour
     {
         if (callbackContext.phase == InputActionPhase.Performed)
         {
+            Debug.Log("pressing interact");
             foreach (Collider each in Physics.OverlapSphere(transform.position, 5f))
             {
                 Debug.Log("Interacting with " + each.gameObject.name);

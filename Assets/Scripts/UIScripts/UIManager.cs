@@ -24,7 +24,8 @@ public class UIManager : MonoBehaviour
             instance = this;
         else
             Destroy(gameObject);
-        pauseMenu.SetActive(paused);
+        if (pauseMenu != null)
+            pauseMenu.SetActive(paused);
     }
 
     // Update is called once per frame
@@ -77,7 +78,8 @@ public class UIManager : MonoBehaviour
 
     public void SetChargePercent(float c)
     {
-        chargeMeterScript.SetChargePercent(c);
+        if (chargeMeterScript != null)
+            chargeMeterScript.SetChargePercent(c);
         Camera.main.fieldOfView = 60 - (c * 20);
     }
     public void OpenDialogue(string dialogue)
