@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    private enum MoveState { OnGround, InAir, Dashing }
+    private enum MoveState { OnGround, InAir, Dashing, Talking }
     private enum FireState { Ready, OnCooldown, Charging }
     MoveState moveState = MoveState.OnGround;
     FireState fireState = FireState.Ready;
@@ -81,7 +81,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!UIManager.instance.paused)
+        if (!UIManager.instance.paused && moveState != MoveState.Talking)
         {
             float dt = Time.deltaTime;
             Collider[] thingsBelowMe = Physics.OverlapSphere(transform.position + groundOffset, 0.25f, groundMask);
@@ -154,6 +154,12 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         if (UIManager.instance.paused) {return;}
+        if (moveState == MoveState.Talking)
+        {
+            rigidbody.linearVelocity = Vector3.zero;
+            return;
+        }
+
         if (moveState != MoveState.Dashing)
         { 
             Vector3 movement = transform.TransformDirection(new Vector3(moveDirection.x, 0, moveDirection.y) * moveSpeed);
@@ -197,6 +203,18 @@ public class PlayerController : MonoBehaviour
         }
 
         UIManager.instance.UpdateHealthBar(totalHealth / maxHealth);
+    }
+
+    public void SetTalking(bool isTalking)
+    {
+        if (!isTalking)
+        {
+            moveState = MoveState.OnGround;
+        }
+        else
+        {
+            moveState = MoveState.Talking;
+        }
     }
 
     public void Jump(InputAction.CallbackContext callbackContext)
@@ -319,6 +337,7 @@ public class PlayerController : MonoBehaviour
     public void Respawn()
     {
         transform.position = spawnPoint.position;
+        GameManager.instance.CheckForBoss();
     }
 
     public void ChangeSpawnPoint(Transform point)

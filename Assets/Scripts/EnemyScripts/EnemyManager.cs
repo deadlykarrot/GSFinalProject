@@ -83,6 +83,7 @@ public class EnemyManager : MonoBehaviour
 
     public void Die()
     {
+        GameManager.instance.CheckForBoss();
         Destroy(gameObject);
     }
 

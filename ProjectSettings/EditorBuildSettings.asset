@@ -8,6 +8,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/KadenTestScene.unity
     guid: 75ac2e0419d39e74a808062c9d71826c
+  - enabled: 1
+    path: Assets/Scenes/EndScene.unity
+    guid: 70e320d2492872348be7bb3547bd8a36
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
