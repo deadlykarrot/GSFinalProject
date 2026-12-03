@@ -2587,7 +2587,11 @@ MonoBehaviour:
   - happenWithLine:
       m_PersistentCalls:
         m_Calls: []
-    text: Time for a boss. Or three.
+    text: Time for a boss.
+  - happenWithLine:
+      m_PersistentCalls:
+        m_Calls: []
+    text: It's got a couple of weakspots you'll have to get with a charge shot.
   - happenWithLine:
       m_PersistentCalls:
         m_Calls:
