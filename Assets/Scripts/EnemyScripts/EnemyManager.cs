@@ -12,8 +12,10 @@ public class EnemyManager : MonoBehaviour
 
     [Header("Attacks")]
     [SerializeField] EnemyAttackSequence[] allAttackSequences;
+    [SerializeField] bool isBoss;
     private float[] attackSequenceExhaustion;
     private int attackInd = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -83,7 +85,8 @@ public class EnemyManager : MonoBehaviour
 
     public void Die()
     {
-        GameManager.instance.CheckForBoss();
+        if (isBoss)
+            GameManager.instance.CheckForBoss();
         Destroy(gameObject);
     }
 

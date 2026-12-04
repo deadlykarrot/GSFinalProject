@@ -15,7 +15,7 @@ public class GameManager : MonoBehaviour
     {
         if (instance == null)
             instance = this;
-        DontDestroyOnLoad(gameObject);
+        //DontDestroyOnLoad(gameObject);
     }
 
     //// Update is called once per frame
