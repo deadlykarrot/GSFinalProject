@@ -7,11 +7,15 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField] Image greenHealthBar;
     [SerializeField] float healthLerpMax = .25f;
+
     [SerializeField] GameObject pauseMenu;
     [SerializeField] ChargeMeter chargeMeterScript;
     [SerializeField] GameObject dialogueArea;
     [SerializeField] TypewriterScript textBox;
     [SerializeField] Animator gunAnimator;
+
+    [SerializeField] RectTransform dashMeterTransform;
+
 
     float healthLerpTime = 0;
     public bool paused = false;
@@ -60,6 +64,8 @@ public class UIManager : MonoBehaviour
         StartCoroutine(UpdateHealth(health));
     }
 
+    
+
     IEnumerator UpdateHealth(float health)
     {
         float currentSlide = greenHealthBar.fillAmount;
@@ -82,6 +88,21 @@ public class UIManager : MonoBehaviour
             chargeMeterScript.SetChargePercent(c);
         Camera.main.fieldOfView = 60 - (c * 20);
     }
+
+    public void UpdateDashMeter(float percent)
+    {
+        if (dashMeterTransform){
+            if (percent <= 0.0f)
+            {
+                dashMeterTransform.gameObject.SetActive(false);
+            } else
+            {
+                dashMeterTransform.gameObject.SetActive(true);
+                dashMeterTransform.localScale = new Vector3(percent,1f,1f);
+            }
+        }
+    }
+
     public void OpenDialogue(string dialogue)
     {
         dialogueArea.SetActive(true);
