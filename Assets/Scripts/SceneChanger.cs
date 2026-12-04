@@ -44,7 +44,7 @@ public class SceneChanger : MonoBehaviour
     IEnumerator LoadNextSceneBGName(string name)
     {
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(name);
-
+        Time.timeScale = 1f;
         while (!asyncLoad.isDone)
         {
             yield return null;
