@@ -19,6 +19,10 @@ public class EnemyMovementManager : MonoBehaviour
         {
             // rotation
             Vector3 targetDir = movementTarget.position-transform.position;
+            if (movementBehavior.looksVertical == false)
+            {
+                targetDir = new Vector3(targetDir.x,0f,targetDir.z);
+            }
             if (targetDir.magnitude > 0f)
             {
                 Quaternion targetRot = Quaternion.LookRotation(targetDir);

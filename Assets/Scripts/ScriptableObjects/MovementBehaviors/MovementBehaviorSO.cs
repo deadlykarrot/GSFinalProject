@@ -10,7 +10,7 @@ public class MovementBehaviorSO : ScriptableObject
     [SerializeField] public float[] dashTimingList;
 
     [Header("Turning")]
-    
+    [SerializeField] public bool looksVertical;
     [SerializeField] public Vector3 constTurnDirectional; // constant directional turn for spinning.
     [SerializeField] public float constTurnToTargetSpeed; // constant speed turning towards a target for steady tracking.
     [SerializeField] public float constTurnToTargetAccel; // accelerated turning towards the target, for a sweeping motion that can overshoot.

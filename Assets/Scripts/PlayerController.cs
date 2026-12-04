@@ -86,6 +86,8 @@ public class PlayerController : MonoBehaviour
             float dt = Time.deltaTime;
             Collider[] thingsBelowMe = Physics.OverlapSphere(transform.position + groundOffset, 0.25f, groundMask);
             //Debug.Log(thingsBelowMe.Length);
+            var dashPercent = dashCooldown / dashCooldownMax;
+            UIManager.instance.UpdateDashMeter(dashPercent);
             if (moveState != MoveState.Dashing)
             {
                 dashCooldown -= dt;

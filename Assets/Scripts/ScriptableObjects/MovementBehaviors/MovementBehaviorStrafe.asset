@@ -16,6 +16,7 @@ MonoBehaviour:
   maxMoveSpd: 4
   dashForceList: []
   dashTimingList: []
+  looksVertical: 1
   constTurnDirectional: {x: 0, y: 0, z: 0}
   constTurnToTargetSpeed: 2
   constTurnToTargetAccel: 0

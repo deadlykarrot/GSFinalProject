@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8251b821e2c1d274eb1e0108e460e971, type: 3}
   m_Name: MovementBehaviorPillarSpin
   m_EditorClassIdentifier: Assembly-CSharp::MovementBehaviorSO
-  constForce: {x: 0, y: 0, z: 150}
-  maxMoveSpd: 10
+  constForce: {x: 0, y: 0, z: 0}
+  maxMoveSpd: 0
   dashForceList: []
   dashTimingList: []
-  constTurnDirectional: {x: 0, y: 30, z: 0}
+  constTurnDirectional: {x: 0, y: 45, z: 0}
   constTurnToTargetSpeed: 0
   constTurnToTargetAccel: 0
   turnToTargetOffset: {x: 0, y: 0, z: 0}
